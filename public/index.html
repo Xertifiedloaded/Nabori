@@ -1,0 +1,674 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Nabori API developer platform.">
+  <title>Nabori API | Developer Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #ea580c;
+      --primary-light: #fff7ed;
+      --dark: #172033;
+      --muted: #64748b;
+      --border: #e8edf3;
+      --background: #f8fafc;
+      --white: #ffffff;
+      --green: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--background);
+      color: var(--dark);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .navbar {
+      height: 76px;
+      padding: 0 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      font-size: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-button {
+      padding: 11px 19px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: white !important;
+    }
+
+    .container {
+      width: min(1120px, 88%);
+      margin: auto;
+    }
+
+    .hero {
+      padding: 100px 0 75px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border: 1px solid #fed7aa;
+      border-radius: 30px;
+      background: var(--primary-light);
+      color: #c2410c;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px #dcfce7;
+    }
+
+    h1 {
+      max-width: 800px;
+      margin: 28px auto 18px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.1;
+      letter-spacing: -3px;
+    }
+
+    h1 span {
+      color: var(--primary);
+    }
+
+    .hero-description {
+      max-width: 620px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .2s;
+    }
+
+    .button-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: #c2410c;
+    }
+
+    .button-secondary {
+      background: white;
+      border: 1px solid var(--border);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    .section {
+      padding: 35px 0 85px;
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+      text-align: center;
+    }
+
+    .section-heading h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .status-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 25px 28px;
+      margin-bottom: 22px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .status-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .status-subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 30px;
+      background: #f0fdf4;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-badge.error {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .endpoint-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .endpoint {
+      padding: 23px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: .2s;
+    }
+
+    .endpoint:hover {
+      transform: translateY(-3px);
+      border-color: #fdba74;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, .04);
+    }
+
+    .endpoint-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 11px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 20px;
+    }
+
+    .endpoint h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .endpoint p {
+      min-height: 42px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .endpoint-url {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #475569;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .method {
+      display: inline-block;
+      margin-right: 6px;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .info-card {
+      padding: 26px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .info-card h3 {
+      margin-bottom: 12px;
+      font-size: 17px;
+    }
+
+    .info-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .code-block {
+      position: relative;
+      overflow: auto;
+      padding: 22px;
+      margin-top: 18px;
+      border-radius: 11px;
+      background: #172033;
+      color: #e2e8f0;
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .code-block .orange {
+      color: #fb923c;
+    }
+
+    .copy-button {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 7px 11px;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      background: #273449;
+      color: white;
+      cursor: pointer;
+      font-size: 11px;
+    }
+
+    .footer {
+      padding: 30px 8%;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      background: white;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer strong {
+      color: var(--dark);
+    }
+
+    @media (max-width: 850px) {
+      .endpoint-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        height: 68px;
+        padding: 0 6%;
+      }
+
+      .nav-links {
+        gap: 13px;
+        font-size: 12px;
+      }
+
+      .nav-links a:not(.nav-button) {
+        display: none;
+      }
+
+      .brand {
+        font-size: 20px;
+      }
+
+      .hero {
+        padding: 75px 0 55px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .endpoint-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .status-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <a href="/" class="brand">
+      <span class="brand-icon">N</span>
+      Nabori
+    </a>
+
+    <nav class="nav-links">
+      <a href="#endpoints">Endpoints</a>
+      <a href="#realtime">WebSocket</a>
+      <a href="/health">Health</a>
+      <a href="/api/v1/services" class="nav-button">Explore API ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="pulse"></span>
+          DEVELOPER API PLATFORM
+        </div>
+
+        <h1>
+          Powerful APIs for
+          <span>modern applications.</span>
+        </h1>
+
+        <p class="hero-description">
+          Welcome to Nabori. A reliable backend platform providing
+          structured APIs, secure authentication and real-time data
+          access for your applications.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#endpoints" class="button button-primary">
+            Explore endpoints →
+          </a>
+          <a href="#realtime" class="button button-secondary">
+            WebSocket integration
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>System overview</h2>
+          <p>Monitor the availability of your Nabori API services.</p>
+        </div>
+
+        <div class="status-card">
+          <div>
+            <div class="status-title">API Service Status</div>
+            <div class="status-subtitle" id="status-message">
+              Checking server availability...
+            </div>
+          </div>
+
+          <div class="status-badge" id="status-badge">
+            <span class="pulse"></span>
+            <span id="status-text">Checking</span>
+          </div>
+        </div>
+
+        <div class="status-card">
+          <div>
+            <div class="status-title">API Base URL</div>
+            <div class="status-subtitle" id="api-url">
+              Loading...
+            </div>
+          </div>
+          <div class="status-badge">
+            <span>HTTP</span>
+            <span>REST API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="endpoints">
+      <div class="container">
+        <div class="section-heading">
+          <h2>API endpoints</h2>
+          <p>Everything you need to integrate with Nabori.</p>
+        </div>
+
+        <div class="endpoint-grid">
+          <article class="endpoint">
+            <div class="endpoint-icon">⚽</div>
+            <h3>Live Matches</h3>
+            <p>Retrieve football fixtures, live scores and match information.</p>
+            <div class="endpoint-url">
+              <span class="method">GET</span>/api/v1/matches
+            </div>
+          </article>
+
+          <article class="endpoint">
+            <div class="endpoint-icon">🔐</div>
+            <h3>Authentication</h3>
+            <p>Register accounts, authenticate users and manage sessions.</p>
+            <div class="endpoint-url">
+              <span class="method">POST</span>/api/v1/auth/login
+            </div>
+          </article>
+
+          <article class="endpoint">
+            <div class="endpoint-icon">👤</div>
+            <h3>User Accounts</h3>
+            <p>Access authenticated user profiles and account information.</p>
+            <div class="endpoint-url">
+              <span class="method">GET</span>/api/v1/users/me
+            </div>
+          </article>
+
+          <article class="endpoint">
+            <div class="endpoint-icon">⭐</div>
+            <h3>Favorite Teams</h3>
+            <p>Manage favorite teams associated with user accounts.</p>
+            <div class="endpoint-url">
+              <span class="method">GET</span>/api/v1/users/favorites
+            </div>
+          </article>
+
+          <article class="endpoint">
+            <div class="endpoint-icon">🔄</div>
+            <h3>Token Refresh</h3>
+            <p>Refresh access tokens using secure HTTP-only cookies.</p>
+            <div class="endpoint-url">
+              <span class="method">POST</span>/api/v1/auth/refresh
+            </div>
+          </article>
+
+          <article class="endpoint">
+            <div class="endpoint-icon">❤️</div>
+            <h3>Health Check</h3>
+            <p>Check the availability of the Nabori backend service.</p>
+            <div class="endpoint-url">
+              <span class="method">GET</span>/health
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="realtime">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Real-time infrastructure</h2>
+          <p>Built to deliver live updates to connected applications.</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>WebSocket connection</h3>
+            <p>
+              Nabori uses Socket.IO to broadcast live match updates
+              and provide match and league subscriptions.
+            </p>
+
+            <div class="code-block">
+              <button class="copy-button" onclick="copyCode(this)">
+                Copy
+              </button>
+              <span class="orange">const</span> socket = io(API_URL);<br>
+              socket.on('connection:ready', console.log);<br>
+              socket.on('scores:update', console.log);<br>
+              socket.on('match:update', console.log);
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>REST API integration</h3>
+            <p>
+              Fetch match information using standard HTTP requests
+              and JSON responses.
+            </p>
+
+            <div class="code-block">
+              <button class="copy-button" onclick="copyCode(this)">
+                Copy
+              </button>
+              <span class="orange">const</span> response =<br>
+              &nbsp;&nbsp;await fetch('/api/v1/matches');<br><br>
+              <span class="orange">const</span> data =<br>
+              &nbsp;&nbsp;await response.json();
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Nabori API</strong> · Developer Platform</p>
+    <p>Built for developers. Powered by modern technology.</p>
+  </footer>
+
+  <script>
+    const API_URL = window.location.origin;
+
+    document.getElementById('api-url').textContent =
+      API_URL + '/api/v1';
+
+    async function checkHealth() {
+      const badge = document.getElementById('status-badge');
+      const text = document.getElementById('status-text');
+      const message = document.getElementById('status-message');
+
+      try {
+        const response = await fetch('/health');
+        if (!response.ok) throw new Error('Service unavailable');
+
+        const data = await response.json();
+
+        text.textContent = 'Operational';
+        message.textContent =
+          'API is responding successfully. Last checked: ' +
+          new Date().toLocaleTimeString();
+
+        badge.classList.remove('error');
+      } catch {
+        text.textContent = 'Unavailable';
+        message.textContent = 'Unable to reach the API service.';
+        badge.classList.add('error');
+      }
+    }
+
+    function copyCode(button) {
+      const code = button.parentElement.innerText.replace('Copy', '').trim();
+
+      navigator.clipboard.writeText(code).then(() => {
+        button.textContent = 'Copied!';
+        setTimeout(() => {
+          button.textContent = 'Copy';
+        }, 1500);
+      });
+    }
+
+    checkHealth();
+    setInterval(checkHealth, 30000);
+  </script>
+</body>
+</html>

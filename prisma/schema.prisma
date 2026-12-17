@@ -1,0 +1,274 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("MONGODB_URI")
+}
+
+enum Role {
+  CUSTOMER
+  WORKER
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+  PENDING
+}
+
+enum WorkerStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+}
+
+enum BookingStatus {
+  REQUESTED
+  ACCEPTED
+  IN_PROGRESS
+  WORKER_COMPLETED
+  CUSTOMER_CONFIRMED
+  CANCELLED
+  DISPUTED
+  COMPLETED
+}
+
+enum PaymentStatus {
+  PENDING
+  AUTHORIZED
+  HELD
+  RELEASE_PENDING
+  RELEASED
+  REFUNDED
+  FAILED
+}
+
+enum ReviewTarget {
+  CUSTOMER
+  WORKER
+}
+
+enum OtpPurpose {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+  LOGIN
+}
+
+enum NotificationType {
+  BOOKING
+  PAYMENT
+  REVIEW
+  SYSTEM
+}
+
+model User {
+  id               String         @id @default(auto()) @map("_id") @db.ObjectId
+  email            String         @unique
+  phone            String?        @unique
+  passwordHash     String?
+  googleId         String?        @unique
+  role             Role           @default(CUSTOMER)
+  status           AccountStatus  @default(ACTIVE)
+  emailVerified    Boolean        @default(false)
+  phoneVerified    Boolean        @default(false)
+  firstName        String
+  lastName         String
+  avatarUrl        String?
+  bio              String?
+  city             String?
+  state            String?
+  address          String?
+  location         Json?
+  averageRating    Float          @default(0)
+  ratingCount      Int            @default(0)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  workerProfile    WorkerProfile?
+  bankAccounts     BankAccount[]
+  refreshTokens    RefreshToken[]
+  otps             OtpCode[]
+  customerBookings Booking[]      @relation("CustomerBookings")
+  workerBookings   Booking[]      @relation("WorkerBookings")
+  reviewsWritten   Review[]       @relation("ReviewAuthor")
+  reviewsReceived  Review[]       @relation("ReviewSubject")
+  notifications    Notification[]
+
+  @@index([role, status])
+}
+
+model WorkerProfile {
+  id               String       @id @default(auto()) @map("_id") @db.ObjectId
+  userId           String       @unique @db.ObjectId
+  user             User         @relation(fields: [userId], references: [id])
+  headline         String?
+  yearsExperience  Int          @default(0)
+  verificationNote String?
+  status           WorkerStatus @default(DRAFT)
+  serviceIds       String[]     @db.ObjectId
+  portfolio        String[]
+  hourlyRate       Int?
+  completedJobs    Int          @default(0)
+  responseRate     Float        @default(0)
+  available        Boolean      @default(true)
+  serviceAreaKm    Int          @default(30)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@index([serviceIds, status, available])
+}
+
+model ServiceCategory {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  slug        String    @unique
+  name        String
+  description String?
+  icon        String?
+  active      Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  bookings    Booking[]
+
+  @@index([active, sortOrder])
+}
+
+model BankAccount {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId        String    @db.ObjectId
+  user          User      @relation(fields: [userId], references: [id])
+  bankCode      String
+  bankName      String
+  accountNumber String
+  accountName   String
+  recipientCode String?
+  isDefault     Boolean   @default(false)
+  verifiedAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([userId])
+}
+
+model Booking {
+  id                  String          @id @default(auto()) @map("_id") @db.ObjectId
+  reference           String          @unique
+  customerId          String          @db.ObjectId
+  customer            User            @relation("CustomerBookings", fields: [customerId], references: [id])
+  workerId            String          @db.ObjectId
+  worker              User            @relation("WorkerBookings", fields: [workerId], references: [id])
+  serviceId           String          @db.ObjectId
+  service             ServiceCategory @relation(fields: [serviceId], references: [id])
+  description         String
+  scheduledAt         DateTime?
+  location            Json
+  agreedAmount        Int
+  platformFee         Int
+  currency            String          @default("NGN")
+  status              BookingStatus   @default(REQUESTED)
+  paymentStatus       PaymentStatus   @default(PENDING)
+  completionNote      String?
+  customerConfirmedAt DateTime?
+  workerCompletedAt   DateTime?
+  disputeReason       String?
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  payment             EscrowPayment?
+  reviews             Review[]
+
+  @@index([customerId, createdAt])
+  @@index([workerId, status])
+  @@index([serviceId, status])
+}
+
+model EscrowPayment {
+  id                 String        @id @default(auto()) @map("_id") @db.ObjectId
+  bookingId          String        @unique @db.ObjectId
+  booking            Booking       @relation(fields: [bookingId], references: [id])
+  provider           String        @default("paystack")
+  providerReference  String        @unique
+  providerTransferId String?
+  amount             Int
+  currency           String        @default("NGN")
+  status             PaymentStatus @default(PENDING)
+  authorizedAt       DateTime?
+  releasedAt         DateTime?
+  refundedAt         DateTime?
+  metadata           Json?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Review {
+  id        String       @id @default(auto()) @map("_id") @db.ObjectId
+  bookingId String       @db.ObjectId
+  booking   Booking      @relation(fields: [bookingId], references: [id])
+  authorId  String       @db.ObjectId
+  author    User         @relation("ReviewAuthor", fields: [authorId], references: [id])
+  subjectId String       @db.ObjectId
+  subject   User         @relation("ReviewSubject", fields: [subjectId], references: [id])
+  target    ReviewTarget
+  rating    Int
+  comment   String
+  createdAt DateTime     @default(now())
+
+  @@unique([bookingId, authorId])
+  @@index([subjectId, createdAt])
+}
+
+model OtpCode {
+  id         String     @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String     @db.ObjectId
+  user       User       @relation(fields: [userId], references: [id])
+  codeHash   String
+  purpose    OtpPurpose
+  expiresAt  DateTime
+  attempts   Int        @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime   @default(now())
+
+  @@index([userId, purpose, expiresAt])
+}
+
+model RefreshToken {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String    @db.ObjectId
+  user      User      @relation(fields: [userId], references: [id])
+  tokenHash String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, expiresAt])
+}
+
+model Notification {
+  id        String           @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String           @db.ObjectId
+  user      User             @relation(fields: [userId], references: [id])
+  type      NotificationType
+  title     String
+  message   String
+  data      Json?
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  @@index([userId, readAt, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId, createdAt])
+}

@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { usersController } from './users.controller';
+import { authenticate } from '../../middleware/auth.middleware';
+const router = Router();
+router.use(authenticate);
+router.get('/me', usersController.me);
+router.patch('/me', usersController.update);
+router.get('/me/bank-accounts', usersController.banks);
+router.post('/me/bank-accounts', usersController.addBank);
+router.delete('/me/bank-accounts/:id', usersController.deleteBank);
+export default router;
