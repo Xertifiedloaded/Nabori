@@ -5,6 +5,7 @@ export const workersRepository = {
   profile: (userId: string) =>
     prisma.user.findUnique({
       where: { id: userId },
+      omit: { passwordHash: true, googleId: true },
       include: {
         workerProfile: true,
         reviewsReceived: {
@@ -48,6 +49,7 @@ export const workersRepository = {
             : {}),
         },
       },
+      omit: { passwordHash: true, googleId: true },
       include: {
         workerProfile: true,
       },
@@ -61,8 +63,8 @@ export const workersRepository = {
     prisma.workerProfile.upsert({
       where: { userId },
       create: {
-        userId,
         ...(data as Prisma.WorkerProfileUncheckedCreateInput),
+        userId,
       },
       update: data,
     }),

@@ -10,5 +10,5 @@ export const reviewsController = {
       201,
     ),
   list: async (req: Request, res: Response) =>
-    success(res, await reviewsService.list(req.params.userId)),
+    success(res, await reviewsService.list(req.params.userId as string)),
 };

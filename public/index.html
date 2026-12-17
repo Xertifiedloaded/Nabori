@@ -2,673 +2,1285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Nabori API developer platform.">
-  <title>Nabori API | Developer Platform</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabori API Workspace</title>
+<style>
+:root {
+  --primary: #c2410c;
+  --primary-light: #fff1e9;
+  --text: #172033;
+  --muted: #8490a3;
+  --border: #e8edf3;
+  --surface: #ffffff;
+  --background: #f6f8fb;
+  --green: #16a34a;
+  --red: #dc2626;
+  --blue: #2563eb;
+  --yellow: #d97706;
+}
 
-  <style>
-    :root {
-      --primary: #ea580c;
-      --primary-light: #fff7ed;
-      --dark: #172033;
-      --muted: #64748b;
-      --border: #e8edf3;
-      --background: #f8fafc;
-      --white: #ffffff;
-      --green: #16a34a;
-    }
+* { box-sizing: border-box; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--background);
+  font-size: 14px;
+}
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--background);
-      color: var(--dark);
-    }
+button, input, textarea, select {
+  font: inherit;
+}
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+button { cursor: pointer; }
 
-    .navbar {
-      height: 76px;
-      padding: 0 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: white;
-      border-bottom: 1px solid var(--border);
-    }
+.app {
+  min-height: 100vh;
+  display: flex;
+}
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 23px;
-      font-weight: 700;
-    }
+.sidebar {
+  width: 255px;
+  background: white;
+  border-right: 1px solid var(--border);
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
 
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--primary);
-      color: white;
-      font-size: 22px;
-    }
+.brand {
+  height: 76px;
+  padding: 20px 23px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-bottom: 1px solid var(--border);
+}
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 600;
-    }
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--primary);
+  color: white;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 19px;
+}
 
-    .nav-links a:hover {
-      color: var(--primary);
-    }
+.brand h2 { font-size: 19px; margin: 0; }
+.brand small { color: var(--muted); font-size: 11px; }
 
-    .nav-button {
-      padding: 11px 19px;
-      border-radius: 9px;
-      background: var(--primary);
-      color: white !important;
-    }
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 22px 14px;
+}
 
-    .container {
-      width: min(1120px, 88%);
-      margin: auto;
-    }
+.nav-label {
+  color: #a0a9b8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 15px 10px 8px;
+}
 
-    .hero {
-      padding: 100px 0 75px;
-      text-align: center;
-    }
+.nav-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: #68758a;
+  text-align: left;
+  border-radius: 7px;
+  margin-bottom: 3px;
+  transition: .2s;
+}
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 15px;
-      border: 1px solid #fed7aa;
-      border-radius: 30px;
-      background: var(--primary-light);
-      color: #c2410c;
-      font-size: 12px;
-      font-weight: 700;
-    }
+.nav-item:hover, .nav-item.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
 
-    .pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 4px #dcfce7;
-    }
+.nav-item.active { font-weight: 700; }
 
-    h1 {
-      max-width: 800px;
-      margin: 28px auto 18px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(42px, 6vw, 68px);
-      line-height: 1.1;
-      letter-spacing: -3px;
-    }
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 16px;
+}
 
-    h1 span {
-      color: var(--primary);
-    }
+.nav-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: #a0a9b8;
+}
 
-    .hero-description {
-      max-width: 620px;
-      margin: auto;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.8;
-    }
+.sidebar-bottom {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
 
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 13px;
-      flex-wrap: wrap;
-      margin-top: 32px;
-    }
+.connection {
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  padding: 13px;
+  border-radius: 9px;
+}
 
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 22px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: .2s;
-    }
+.connection small { color: var(--muted); }
 
-    .button-primary {
-      background: var(--primary);
-      color: white;
-    }
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d1d5db;
+  margin-right: 7px;
+}
 
-    .button-primary:hover {
-      background: #c2410c;
-    }
+.dot.online { background: var(--green); }
 
-    .button-secondary {
-      background: white;
-      border: 1px solid var(--border);
-    }
+.main {
+  margin-left: 255px;
+  width: calc(100% - 255px);
+  min-width: 0;
+}
 
-    .button-secondary:hover {
-      border-color: var(--primary);
-    }
+.topbar {
+  height: 76px;
+  padding: 0 30px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
 
-    .section {
-      padding: 35px 0 85px;
-    }
+.breadcrumb { color: var(--muted); }
+.breadcrumb strong { color: var(--text); }
 
-    .section-heading {
-      margin-bottom: 35px;
-      text-align: center;
-    }
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-    .section-heading h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 30px;
-      letter-spacing: -1px;
-    }
+.status-pill {
+  background: #ecfdf3;
+  color: #15803d;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
 
-    .section-heading p {
-      margin-top: 9px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #ffeadf;
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
 
-    .status-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 25px 28px;
-      margin-bottom: 22px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
+.content {
+  max-width: 1600px;
+  padding: 30px;
+  margin: auto;
+}
 
-    .status-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 25px;
+}
 
-    .status-subtitle {
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 13px;
-    }
+.page-heading h1 {
+  font-size: 25px;
+  margin: 0 0 7px;
+  letter-spacing: -.7px;
+}
 
-    .status-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 13px;
-      border-radius: 30px;
-      background: #f0fdf4;
-      color: #15803d;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+.page-heading p { margin: 0; color: var(--muted); }
 
-    .status-badge.error {
-      background: #fef2f2;
-      color: #dc2626;
-    }
+.button {
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  border-radius: 7px;
+  padding: 9px 14px;
+  font-weight: 600;
+}
 
-    .endpoint-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-    }
+.button:hover { background: #f8fafc; }
 
-    .endpoint {
-      padding: 23px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      transition: .2s;
-    }
+.button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
 
-    .endpoint:hover {
-      transform: translateY(-3px);
-      border-color: #fdba74;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, .04);
-    }
+.button.primary:hover { background: #9a3412; }
 
-    .endpoint-icon {
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-      border-radius: 11px;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 20px;
-    }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
 
-    .endpoint h3 {
-      margin-bottom: 8px;
-      font-size: 16px;
-    }
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 19px;
+}
 
-    .endpoint p {
-      min-height: 42px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-    }
+.stat-card small { color: var(--muted); }
+.stat-card h2 { font-size: 27px; margin: 10px 0 4px; }
+.stat-card p { color: var(--muted); font-size: 11px; margin: 0; }
 
-    .endpoint-url {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 7px 10px;
-      border-radius: 6px;
-      background: #f1f5f9;
-      color: #475569;
-      font-family: monospace;
-      font-size: 12px;
-    }
+.workspace {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
 
-    .method {
-      display: inline-block;
-      margin-right: 6px;
-      color: var(--green);
-      font-weight: 800;
-    }
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+}
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-top: 28px;
-    }
+.panel-header {
+  padding: 17px 19px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-    .info-card {
-      padding: 26px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
+.panel-header h3 { margin: 0; font-size: 14px; }
 
-    .info-card h3 {
-      margin-bottom: 12px;
-      font-size: 17px;
-    }
+.search {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+}
 
-    .info-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
+.search:focus, input:focus, textarea:focus, select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
 
-    .code-block {
-      position: relative;
-      overflow: auto;
-      padding: 22px;
-      margin-top: 18px;
-      border-radius: 11px;
-      background: #172033;
-      color: #e2e8f0;
-      font-family: monospace;
-      font-size: 13px;
-      line-height: 2;
-    }
+.endpoint-search { padding: 14px; }
 
-    .code-block .orange {
-      color: #fb923c;
-    }
+.endpoint-list {
+  max-height: 720px;
+  overflow-y: auto;
+}
 
-    .copy-button {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      padding: 7px 11px;
-      border: 1px solid #475569;
-      border-radius: 6px;
-      background: #273449;
-      color: white;
-      cursor: pointer;
-      font-size: 11px;
-    }
+.endpoint-group { padding: 8px 12px; }
 
-    .footer {
-      padding: 30px 8%;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      background: white;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
-    }
+.group-title {
+  padding: 10px 8px;
+  color: #8994a6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
 
-    .footer strong {
-      color: var(--dark);
-    }
+.endpoint {
+  width: 100%;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  background: transparent;
+  border: 0;
+  padding: 10px 8px;
+  border-radius: 6px;
+  text-align: left;
+  margin-bottom: 2px;
+}
 
-    @media (max-width: 850px) {
-      .endpoint-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
+.endpoint:hover, .endpoint.selected {
+  background: #fff4ee;
+}
 
-    @media (max-width: 600px) {
-      .navbar {
-        height: 68px;
-        padding: 0 6%;
-      }
+.endpoint.selected { outline: 1px solid #ffdfcf; }
 
-      .nav-links {
-        gap: 13px;
-        font-size: 12px;
-      }
+.method {
+  min-width: 49px;
+  font-size: 9px;
+  font-weight: 800;
+  text-align: center;
+  padding: 4px 5px;
+  border-radius: 4px;
+}
 
-      .nav-links a:not(.nav-button) {
-        display: none;
-      }
+.GET { color: #15803d; background: #dcfce7; }
+.POST { color: #1d4ed8; background: #dbeafe; }
+.PATCH { color: #b45309; background: #fef3c7; }
+.DELETE { color: #dc2626; background: #fee2e2; }
 
-      .brand {
-        font-size: 20px;
-      }
+.endpoint-path {
+  color: #596579;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-      .hero {
-        padding: 75px 0 55px;
-      }
+.tester { min-width: 0; }
 
-      h1 {
-        letter-spacing: -2px;
-      }
+.tester-heading {
+  padding: 19px;
+  border-bottom: 1px solid var(--border);
+}
 
-      .hero-description {
-        font-size: 15px;
-      }
+.tester-heading h2 { font-size: 17px; margin: 0 0 7px; }
+.tester-heading p { color: var(--muted); margin: 0; font-size: 12px; }
 
-      .endpoint-grid,
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
+.access-label {
+  display: inline-block;
+  margin-top: 11px;
+  background: #f1f5f9;
+  padding: 5px 9px;
+  color: #64748b;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
 
-      .status-card {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+.request-area { padding: 19px; }
 
-      .footer {
-        flex-direction: column;
-      }
-    }
-  </style>
+.field-label {
+  font-weight: 700;
+  font-size: 11px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.input-group { margin-bottom: 18px; }
+
+.input {
+  width: 100%;
+  border: 1px solid var(--border);
+  padding: 11px 12px;
+  border-radius: 7px;
+  color: var(--text);
+  background: white;
+}
+
+textarea.input {
+  min-height: 170px;
+  resize: vertical;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.url-row {
+  display: flex;
+  gap: 9px;
+}
+
+.url-row select {
+  width: 100px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px;
+  font-weight: 800;
+  background: white;
+}
+
+.url-row input { flex: 1; min-width: 0; }
+
+.tabs {
+  display: flex;
+  gap: 19px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+
+.tab {
+  padding: 10px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tab.active {
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.request-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.response {
+  margin-top: 18px;
+}
+
+.response-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 19px;
+  border-bottom: 1px solid var(--border);
+}
+
+.response-header h3 { margin: 0; font-size: 14px; }
+
+.response-meta {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.response-code { font-weight: 800; }
+.success { color: var(--green); }
+.failure { color: var(--red); }
+
+.response-body {
+  background: #f8fafc;
+  padding: 18px;
+  min-height: 220px;
+  max-height: 480px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.7 "SFMono-Regular", Consolas, monospace;
+  color: #334155;
+}
+
+.empty-response {
+  text-align: center;
+  color: #9aa5b5;
+  padding: 65px 15px;
+}
+
+.empty-response span {
+  font-size: 29px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.history {
+  margin-top: 18px;
+}
+
+.history-list {
+  padding: 10px 18px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.history-item:last-child { border: 0; }
+
+.history-item button {
+  border: 0;
+  background: none;
+  color: var(--blue);
+}
+
+.hidden { display: none !important; }
+
+.toast {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  padding: 13px 18px;
+  background: #172033;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px #0002;
+  z-index: 20;
+}
+
+.menu-toggle { display: none; }
+
+@media(max-width: 1050px) {
+  .workspace { grid-template-columns: 250px minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 720px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: .25s;
+  }
+
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; width: 100%; }
+  .menu-toggle { display: inline-block; }
+  .topbar { padding: 0 15px; }
+  .content { padding: 19px 13px; }
+  .page-heading h1 { font-size: 21px; }
+  .workspace { grid-template-columns: 1fr; }
+  .endpoint-list { max-height: 300px; }
+  .stats { gap: 9px; }
+  .stat-card { padding: 13px; }
+  .stat-card h2 { font-size: 22px; }
+  .top-actions .status-pill { display: none; }
+}
+</style>
 </head>
 
 <body>
-  <header class="navbar">
-    <a href="/" class="brand">
-      <span class="brand-icon">N</span>
-      Nabori
-    </a>
+<div class="app">
 
-    <nav class="nav-links">
-      <a href="#endpoints">Endpoints</a>
-      <a href="#realtime">WebSocket</a>
-      <a href="/health">Health</a>
-      <a href="/api/v1/services" class="nav-button">Explore API ↗</a>
-    </nav>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon">N</div>
+    <div>
+      <h2>Nabori</h2>
+      <small>Developer workspace</small>
+    </div>
+  </div>
+
+  <div class="sidebar-content">
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav-item active" onclick="showSection('overview',this)">
+      <span class="nav-icon">▦</span> Overview
+    </button>
+    <button class="nav-item" onclick="showSection('explorer',this)">
+      <span class="nav-icon">⌘</span> API Explorer
+    </button>
+    <button class="nav-item" onclick="showSection('history',this)">
+      <span class="nav-icon">◷</span> Request History
+      <span class="nav-count" id="historyCount">0</span>
+    </button>
+
+    <div class="nav-label">API RESOURCES</div>
+    <button class="nav-item" onclick="filterGroup('Authentication')">◈ Authentication</button>
+    <button class="nav-item" onclick="filterGroup('Users')">◉ Users</button>
+    <button class="nav-item" onclick="filterGroup('Services')">◇ Services & Workers</button>
+    <button class="nav-item" onclick="filterGroup('Bookings')">▤ Bookings</button>
+    <button class="nav-item" onclick="filterGroup('Payments')">₦ Payments</button>
+    <button class="nav-item" onclick="filterGroup('Admin')">⚙ Administration</button>
+
+    <div class="nav-label">DEVELOPER</div>
+    <button class="nav-item" onclick="checkHealth()">♥ API Health Check</button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="connection">
+      <div><span class="dot" id="connectionDot"></span><strong id="connectionText">Checking API</strong></div>
+      <small id="connectionUrl">/health</small>
+    </div>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:13px">
+      <button class="button menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="breadcrumb">Nabori / <strong id="breadcrumb">Overview</strong></div>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill" id="topStatus">● API Connected</span>
+      <div class="avatar">N</div>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="eyebrow">
-          <span class="pulse"></span>
-          DEVELOPER API PLATFORM
+  <main class="content">
+
+    <section id="overview">
+      <div class="page-heading">
+        <div>
+          <h1>API Workspace</h1>
+          <p>Explore, test and monitor your Nabori backend APIs.</p>
         </div>
+        <button class="button primary" onclick="showSection('explorer')">+ New Request</button>
+      </div>
 
-        <h1>
-          Powerful APIs for
-          <span>modern applications.</span>
-        </h1>
+      <div class="stats">
+        <div class="stat-card">
+          <small>Total Endpoints</small>
+          <h2 id="totalEndpoints">0</h2>
+          <p>Available API routes</p>
+        </div>
+        <div class="stat-card">
+          <small>Successful Requests</small>
+          <h2 id="successfulRequests">0</h2>
+          <p>HTTP 2xx responses</p>
+        </div>
+        <div class="stat-card">
+          <small>Failed Requests</small>
+          <h2 id="failedRequests">0</h2>
+          <p>HTTP errors or network failures</p>
+        </div>
+        <div class="stat-card">
+          <small>Average Response Time</small>
+          <h2 id="averageTime">0ms</h2>
+          <p>Based on tested requests</p>
+        </div>
+      </div>
 
-        <p class="hero-description">
-          Welcome to Nabori. A reliable backend platform providing
-          structured APIs, secure authentication and real-time data
-          access for your applications.
-        </p>
+      <div class="panel">
+        <div class="panel-header">
+          <h3>API Configuration</h3>
+          <span class="status-pill">Environment</span>
+        </div>
+        <div class="request-area">
+          <div class="input-group">
+            <label class="field-label">API Base URL</label>
+            <input class="input" id="baseUrl" value="http://localhost:8080/api/v1">
+          </div>
+          <div class="input-group">
+            <label class="field-label">Access Token</label>
+            <input class="input" id="globalToken" type="password" placeholder="Paste your access token">
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="button primary" onclick="saveConfig()">Save Configuration</button>
+            <button class="button" onclick="checkHealth()">Test Connection</button>
+          </div>
+          <p style="color:var(--muted);font-size:11px;margin-top:14px">
+            Your token is kept in this browser's local storage. Use a development or test account when testing protected endpoints.
+          </p>
+        </div>
+      </div>
 
-        <div class="hero-actions">
-          <a href="#endpoints" class="button button-primary">
-            Explore endpoints →
-          </a>
-          <a href="#realtime" class="button button-secondary">
-            WebSocket integration
-          </a>
+      <div class="panel history" style="margin-top:18px">
+        <div class="panel-header">
+          <h3>Recently Tested</h3>
+          <button class="button" onclick="showSection('history')">View History →</button>
+        </div>
+        <div class="history-list" id="recentHistory">
+          <div class="empty-response">No requests have been tested yet.</div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-heading">
-          <h2>System overview</h2>
-          <p>Monitor the availability of your Nabori API services.</p>
-        </div>
-
-        <div class="status-card">
-          <div>
-            <div class="status-title">API Service Status</div>
-            <div class="status-subtitle" id="status-message">
-              Checking server availability...
-            </div>
-          </div>
-
-          <div class="status-badge" id="status-badge">
-            <span class="pulse"></span>
-            <span id="status-text">Checking</span>
-          </div>
-        </div>
-
-        <div class="status-card">
-          <div>
-            <div class="status-title">API Base URL</div>
-            <div class="status-subtitle" id="api-url">
-              Loading...
-            </div>
-          </div>
-          <div class="status-badge">
-            <span>HTTP</span>
-            <span>REST API</span>
-          </div>
+    <section id="explorer" class="hidden">
+      <div class="page-heading">
+        <div>
+          <h1>API Explorer</h1>
+          <p>Choose an endpoint and execute real requests against your backend.</p>
         </div>
       </div>
-    </section>
 
-    <section class="section" id="endpoints">
-      <div class="container">
-        <div class="section-heading">
-          <h2>API endpoints</h2>
-          <p>Everything you need to integrate with Nabori.</p>
+      <div class="workspace">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Endpoints</h3>
+            <span class="nav-count" id="endpointCount"></span>
+          </div>
+          <div class="endpoint-search">
+            <input class="search" id="endpointSearch" placeholder="⌕ Search endpoints..." oninput="renderEndpoints()">
+          </div>
+          <div class="endpoint-list" id="endpointList"></div>
         </div>
 
-        <div class="endpoint-grid">
-          <article class="endpoint">
-            <div class="endpoint-icon">⚽</div>
-            <h3>Live Matches</h3>
-            <p>Retrieve football fixtures, live scores and match information.</p>
-            <div class="endpoint-url">
-              <span class="method">GET</span>/api/v1/matches
+        <div class="tester">
+          <div class="panel">
+            <div class="tester-heading">
+              <h2 id="requestTitle">Select an endpoint</h2>
+              <p id="requestDescription">Choose an endpoint from the explorer.</p>
+              <span class="access-label" id="requestAccess">PUBLIC</span>
             </div>
-          </article>
 
-          <article class="endpoint">
-            <div class="endpoint-icon">🔐</div>
-            <h3>Authentication</h3>
-            <p>Register accounts, authenticate users and manage sessions.</p>
-            <div class="endpoint-url">
-              <span class="method">POST</span>/api/v1/auth/login
-            </div>
-          </article>
+            <div class="request-area">
+              <div class="input-group">
+                <label class="field-label">Request URL</label>
+                <div class="url-row">
+                  <select id="method">
+                    <option>GET</option>
+                    <option>POST</option>
+                    <option>PATCH</option>
+                    <option>DELETE</option>
+                  </select>
+                  <input class="input" id="requestPath" placeholder="/auth/login">
+                </div>
+              </div>
 
-          <article class="endpoint">
-            <div class="endpoint-icon">👤</div>
-            <h3>User Accounts</h3>
-            <p>Access authenticated user profiles and account information.</p>
-            <div class="endpoint-url">
-              <span class="method">GET</span>/api/v1/users/me
-            </div>
-          </article>
+              <div class="tabs">
+                <button class="tab active" onclick="switchTab('params',this)">Params</button>
+                <button class="tab" onclick="switchTab('headers',this)">Headers</button>
+                <button class="tab" onclick="switchTab('body',this)">Body</button>
+              </div>
 
-          <article class="endpoint">
-            <div class="endpoint-icon">⭐</div>
-            <h3>Favorite Teams</h3>
-            <p>Manage favorite teams associated with user accounts.</p>
-            <div class="endpoint-url">
-              <span class="method">GET</span>/api/v1/users/favorites
-            </div>
-          </article>
+              <div class="tab-content active" id="params">
+                <div class="input-group">
+                  <label class="field-label">Query Parameters</label>
+                  <textarea class="input" id="queryParams" placeholder='{"status":"REQUESTED","serviceId":"..."}' style="min-height:90px"></textarea>
+                </div>
+              </div>
 
-          <article class="endpoint">
-            <div class="endpoint-icon">🔄</div>
-            <h3>Token Refresh</h3>
-            <p>Refresh access tokens using secure HTTP-only cookies.</p>
-            <div class="endpoint-url">
-              <span class="method">POST</span>/api/v1/auth/refresh
-            </div>
-          </article>
+              <div class="tab-content" id="headers">
+                <div class="input-group">
+                  <label class="field-label">Authorization Token</label>
+                  <input class="input" id="requestToken" type="password" placeholder="Bearer token (without the Bearer prefix)">
+                </div>
+                <div class="input-group">
+                  <label class="field-label">Additional Headers (JSON)</label>
+                  <textarea class="input" id="customHeaders" style="min-height:100px" placeholder='{"X-Custom-Header":"value"}'>{}</textarea>
+                </div>
+              </div>
 
-          <article class="endpoint">
-            <div class="endpoint-icon">❤️</div>
-            <h3>Health Check</h3>
-            <p>Check the availability of the Nabori backend service.</p>
-            <div class="endpoint-url">
-              <span class="method">GET</span>/health
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+              <div class="tab-content" id="body">
+                <div class="input-group">
+                  <label class="field-label">JSON Request Body</label>
+                  <textarea class="input" id="requestBody" spellcheck="false" placeholder='{
+  "email": "user@example.com",
+  "password": "your-password"
+}'></textarea>
+                </div>
+              </div>
 
-    <section class="section" id="realtime">
-      <div class="container">
-        <div class="section-heading">
-          <h2>Real-time infrastructure</h2>
-          <p>Built to deliver live updates to connected applications.</p>
-        </div>
-
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>WebSocket connection</h3>
-            <p>
-              Nabori uses Socket.IO to broadcast live match updates
-              and provide match and league subscriptions.
-            </p>
-
-            <div class="code-block">
-              <button class="copy-button" onclick="copyCode(this)">
-                Copy
-              </button>
-              <span class="orange">const</span> socket = io(API_URL);<br>
-              socket.on('connection:ready', console.log);<br>
-              socket.on('scores:update', console.log);<br>
-              socket.on('match:update', console.log);
+              <div class="request-actions">
+                <button class="button" onclick="clearRequest()">Clear</button>
+                <button class="button primary" id="sendButton" onclick="sendRequest()">▶ Send Request</button>
+              </div>
             </div>
           </div>
 
-          <div class="info-card">
-            <h3>REST API integration</h3>
-            <p>
-              Fetch match information using standard HTTP requests
-              and JSON responses.
-            </p>
-
-            <div class="code-block">
-              <button class="copy-button" onclick="copyCode(this)">
-                Copy
-              </button>
-              <span class="orange">const</span> response =<br>
-              &nbsp;&nbsp;await fetch('/api/v1/matches');<br><br>
-              <span class="orange">const</span> data =<br>
-              &nbsp;&nbsp;await response.json();
+          <div class="panel response">
+            <div class="response-header">
+              <h3>Response</h3>
+              <div class="response-meta">
+                <span id="responseStatus">No response</span>
+                <span id="responseTime">—</span>
+                <span id="responseSize">—</span>
+                <button class="button" onclick="copyResponse()">Copy</button>
+              </div>
+            </div>
+            <div class="response-body" id="responseBody">
+              <div class="empty-response">
+                <span>⌘</span>
+                Your API response will appear here.
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <section id="history" class="hidden">
+      <div class="page-heading">
+        <div>
+          <h1>Request History</h1>
+          <p>Review your previously executed API requests.</p>
+        </div>
+        <button class="button" onclick="clearHistory()">Clear History</button>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h3>All Requests</h3></div>
+        <div class="history-list" id="fullHistory">
+          <div class="empty-response">No request history available.</div>
+        </div>
+      </div>
+    </section>
+
   </main>
+</div>
+</div>
 
-  <footer class="footer">
-    <p><strong>Nabori API</strong> · Developer Platform</p>
-    <p>Built for developers. Powered by modern technology.</p>
-  </footer>
+<div class="toast hidden" id="toast"></div>
 
-  <script>
-    const API_URL = window.location.origin;
+<script>
+const endpoints = [
+  {
+    group:"Authentication",
+    items:[
+      ["POST","/auth/register","Register a new customer or worker","PUBLIC",
+       {firstName:"John",lastName:"Doe",email:"john@example.com",password:"Password123!",phone:"08012345678",role:"CUSTOMER"}],
+      ["POST","/auth/verify-otp","Verify an emailed OTP code","PUBLIC",
+       {email:"john@example.com",code:"123456",purpose:"VERIFY_EMAIL"}],
+      ["POST","/auth/login","Authenticate a user","PUBLIC",
+       {email:"john@example.com",password:"Password123!"}],
+      ["POST","/auth/forgot-password","Request a password reset code","PUBLIC",{email:"john@example.com"}],
+      ["POST","/auth/reset-password","Reset a password","PUBLIC",
+       {email:"john@example.com",code:"123456",password:"NewPassword123!"}],
+      ["POST","/auth/refresh","Refresh an access token","REFRESH TOKEN",{}],
+      ["POST","/auth/logout","Revoke a refresh token","SIGNED IN",{}],
+      ["GET","/oauth/google","Start Google authentication","PUBLIC",null],
+      ["GET","/oauth/google/callback","Google OAuth callback","GOOGLE",null],
+      ["POST","/oauth/google/mobile","Google mobile authentication","PUBLIC",{idToken:"GOOGLE_ID_TOKEN"}]
+    ]
+  },
+  {
+    group:"Users",
+    items:[
+      ["GET","/users/me","Get your profile","SIGNED IN",null],
+      ["PATCH","/users/me","Update your profile","SIGNED IN",
+       {firstName:"John",lastName:"Doe",phone:"08012345678",bio:"About me",city:"Lagos",state:"Lagos",address:"Ikeja",latitude:6.6,longitude:3.35,avatarUrl:"https://example.com/avatar.jpg"}],
+      ["GET","/users/me/bank-accounts","List your bank accounts","SIGNED IN",null],
+      ["POST","/users/me/bank-accounts","Add a bank account","SIGNED IN",
+       {bankCode:"058",bankName:"GTBank",accountNumber:"0123456789",accountName:"John Doe"}],
+      ["DELETE","/users/me/bank-accounts/:id","Delete a bank account","SIGNED IN",null],
+      ["GET","/notifications","Get your notifications","SIGNED IN",null],
+      ["PATCH","/notifications/:id/read","Mark notification as read","SIGNED IN",null]
+    ]
+  },
+  {
+    group:"Services",
+    items:[
+      ["GET","/services","List active service categories","PUBLIC",null],
+      ["GET","/services/:slug","Get a service category","PUBLIC",null],
+      ["GET","/services/:slug/workers","List workers in a category","PUBLIC",null],
+      ["POST","/services","Create a service category","ADMIN",
+       {name:"Plumbing",slug:"plumbing",description:"Plumbing services",icon:"wrench"}],
+      ["PATCH","/services/:id","Update a service category","ADMIN",
+       {name:"Plumbing",description:"Professional plumbing",icon:"wrench",active:true}],
+      ["GET","/workers","Find workers","PUBLIC",null],
+      ["GET","/workers/:id","Get a worker profile","PUBLIC",null],
+      ["PATCH","/workers/me/profile","Update worker profile","WORKER",
+       {headline:"Professional plumber",yearsExperience:5,serviceIds:["SERVICE_ID"],portfolio:[],hourlyRate:5000,available:true,serviceAreaKm:30,latitude:6.6,longitude:3.35,city:"Lagos",state:"Lagos"}]
+    ]
+  },
+  {
+    group:"Bookings",
+    items:[
+      ["POST","/bookings","Create a booking","SIGNED IN",
+       {workerId:"WORKER_ID",serviceId:"SERVICE_ID",description:"Fix leaking pipe",scheduledAt:"2026-12-20T10:00:00.000Z",agreedAmount:15000,latitude:6.6,longitude:3.35,address:"Ikeja, Lagos"}],
+      ["GET","/bookings","List your bookings","SIGNED IN",null],
+      ["POST","/bookings/:id/actions","Perform a booking action","PARTICIPANT",
+       {action:"accept"}]
+    ]
+  },
+  {
+    group:"Payments",
+    items:[
+      ["POST","/payments/initialize","Initialize booking payment","CUSTOMER",{bookingId:"BOOKING_ID"}],
+      ["GET","/payments/verify/:reference","Verify a payment","SIGNED IN",null],
+      ["POST","/payments/webhook/paystack","Paystack payment webhook","PAYSTACK",{event:"charge.success",data:{reference:"PAYSTACK_REFERENCE"}}]
+    ]
+  },
+  {
+    group:"Admin",
+    items:[
+      ["GET","/admin/overview","Get platform statistics","ADMIN",null],
+      ["GET","/admin/workers/pending","Get workers awaiting approval","ADMIN",null],
+      ["PATCH","/admin/workers/:id/approval","Approve or reject a worker","ADMIN",{status:"APPROVED"}],
+      ["PATCH","/admin/users/:id/status","Update user account status","ADMIN",{status:"ACTIVE"}],
+      ["GET","/admin/bookings","List all platform bookings","ADMIN",null],
+      ["GET","/admin/disputes","Get disputed bookings","ADMIN",null],
+      ["POST","/admin/bookings/:id/resolve-dispute","Resolve a booking dispute","ADMIN",{resolution:"RELEASE"}]
+    ]
+  }
+];
 
-    document.getElementById('api-url').textContent =
-      API_URL + '/api/v1';
+let selectedEndpoint = null;
+let history = [];
+let successCount = 0;
+let failedCount = 0;
+let responseTimes = [];
+let lastResponse = "";
 
-    async function checkHealth() {
-      const badge = document.getElementById('status-badge');
-      const text = document.getElementById('status-text');
-      const message = document.getElementById('status-message');
+const $ = id => document.getElementById(id);
 
-      try {
-        const response = await fetch('/health');
-        if (!response.ok) throw new Error('Service unavailable');
+function allEndpoints() {
+  return endpoints.flatMap(group => group.items.map(item => ({
+    method:item[0],path:item[1],description:item[2],access:item[3],body:item[4],group:group.group
+  })));
+}
 
-        const data = await response.json();
+function showSection(section,button) {
+  ["overview","explorer","history"].forEach(id => $(id).classList.toggle("hidden",id !== section));
+  $("breadcrumb").textContent = section === "overview" ? "Overview" : section === "explorer" ? "API Explorer" : "Request History";
 
-        text.textContent = 'Operational';
-        message.textContent =
-          'API is responding successfully. Last checked: ' +
-          new Date().toLocaleTimeString();
+  document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+  if(button) button.classList.add("active");
 
-        badge.classList.remove('error');
-      } catch {
-        text.textContent = 'Unavailable';
-        message.textContent = 'Unable to reach the API service.';
-        badge.classList.add('error');
+  if(section === "history") renderHistory();
+  if(section === "explorer") renderEndpoints();
+
+  $("sidebar").classList.remove("open");
+}
+
+function toggleSidebar() {
+  $("sidebar").classList.toggle("open");
+}
+
+function filterGroup(group) {
+  showSection("explorer");
+  $("endpointSearch").value = "";
+  renderEndpoints(group);
+}
+
+function renderEndpoints(filterGroupName = "") {
+  const search = $("endpointSearch").value.toLowerCase();
+  const container = $("endpointList");
+  container.innerHTML = "";
+
+  endpoints.forEach(group => {
+    if(filterGroupName && group.group !== filterGroupName) return;
+
+    const matches = group.items.filter(item =>
+      (item[1] + " " + item[2] + " " + item[0]).toLowerCase().includes(search)
+    );
+
+    if(!matches.length) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "endpoint-group";
+
+    const heading = document.createElement("div");
+    heading.className = "group-title";
+    heading.textContent = group.group;
+    wrapper.appendChild(heading);
+
+    matches.forEach(item => {
+      const button = document.createElement("button");
+      button.className = "endpoint";
+      if(selectedEndpoint && selectedEndpoint.path === item[1] && selectedEndpoint.method === item[0]) button.classList.add("selected");
+
+      const method = document.createElement("span");
+      method.className = "method " + item[0];
+      method.textContent = item[0];
+
+      const path = document.createElement("span");
+      path.className = "endpoint-path";
+      path.textContent = item[1];
+
+      button.append(method,path);
+      button.onclick = () => selectEndpoint(item,group.group);
+      wrapper.appendChild(button);
+    });
+
+    container.appendChild(wrapper);
+  });
+
+  $("endpointCount").textContent = allEndpoints().length + " routes";
+}
+
+function selectEndpoint(item,group) {
+  selectedEndpoint = {
+    method:item[0],
+    path:item[1],
+    description:item[2],
+    access:item[3],
+    body:item[4],
+    group
+  };
+
+  $("method").value = item[0];
+  $("requestPath").value = item[1];
+  $("requestTitle").textContent = item[2];
+  $("requestDescription").textContent = group + " · " + item[1];
+  $("requestAccess").textContent = item[3];
+
+  $("requestBody").value = item[4] ? JSON.stringify(item[4],null,2) : "";
+  $("requestToken").value = $("globalToken").value;
+  $("queryParams").value = "{}";
+  $("customHeaders").value = "{}";
+
+  renderEndpoints();
+}
+
+function switchTab(tab,button) {
+  document.querySelectorAll(".tab").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+
+  button.classList.add("active");
+  $(tab).classList.add("active");
+}
+
+function saveConfig() {
+  localStorage.setItem("nabori_base_url",$("baseUrl").value.trim());
+  localStorage.setItem("nabori_token",$("globalToken").value.trim());
+  showToast("Configuration saved");
+}
+
+function clearRequest() {
+  $("requestBody").value = "";
+  $("queryParams").value = "{}";
+  $("customHeaders").value = "{}";
+  $("responseBody").textContent = "Request cleared.";
+  $("responseStatus").textContent = "No response";
+  $("responseTime").textContent = "—";
+  $("responseSize").textContent = "—";
+}
+
+function resolvePath(path) {
+  const ids = ["id","slug","reference"];
+  ids.forEach(id => {
+    const value = prompt("Enter " + id + " for this endpoint:");
+    if(value === null) throw new Error("Request cancelled.");
+    path = path.replace(":" + id,encodeURIComponent(value));
+  });
+  return path;
+}
+
+async function sendRequest() {
+  const button = $("sendButton");
+  const method = $("method").value;
+  let path = $("requestPath").value.trim();
+
+  if(!path) return showToast("Enter a request path.");
+
+  try {
+    if(/:[a-zA-Z]+/.test(path)) path = resolvePath(path);
+
+    const base = $("baseUrl").value.trim().replace(/\/+$/,"");
+    if(!base) return showToast("Enter an API base URL.");
+
+    const params = JSON.parse($("queryParams").value || "{}");
+    const customHeaders = JSON.parse($("customHeaders").value || "{}");
+
+    if(!params || typeof params !== "object" || Array.isArray(params)) throw new Error("Query parameters must be a JSON object.");
+    if(!customHeaders || typeof customHeaders !== "object" || Array.isArray(customHeaders)) throw new Error("Headers must be a JSON object.");
+
+    const url = new URL(base + (path.startsWith("/") ? path : "/" + path));
+
+    Object.entries(params).forEach(([key,value]) => {
+      if(value !== null && value !== undefined && value !== "") url.searchParams.set(key,String(value));
+    });
+
+    const headers = {
+      Accept:"application/json",
+      ...customHeaders
+    };
+
+    const token = $("requestToken").value.trim() || $("globalToken").value.trim();
+
+    if(token) headers.Authorization = token.toLowerCase().startsWith("bearer ") ? token : "Bearer " + token;
+
+    const options = {
+      method,
+      headers,
+      credentials:"include"
+    };
+
+    if(["POST","PATCH","PUT"].includes(method)) {
+      const body = $("requestBody").value.trim();
+      if(body) {
+        JSON.parse(body);
+        headers["Content-Type"] = "application/json";
+        options.body = body;
       }
     }
 
-    function copyCode(button) {
-      const code = button.parentElement.innerText.replace('Copy', '').trim();
+    button.disabled = true;
+    button.textContent = "Sending...";
 
-      navigator.clipboard.writeText(code).then(() => {
-        button.textContent = 'Copied!';
-        setTimeout(() => {
-          button.textContent = 'Copy';
-        }, 1500);
-      });
+    $("responseBody").textContent = "Waiting for API response...";
+    $("responseStatus").textContent = "Pending";
+    $("responseTime").textContent = "—";
+    $("responseSize").textContent = "—";
+
+    const start = performance.now();
+    let response;
+    let raw;
+
+    try {
+      response = await fetch(url.toString(),options);
+      raw = await response.text();
+    } catch(error) {
+      throw new Error("Network error: " + error.message + ". Check the backend URL and CORS configuration.");
     }
 
-    checkHealth();
-    setInterval(checkHealth, 30000);
-  </script>
+    const duration = Math.round(performance.now() - start);
+    let formatted = raw;
+
+    try {
+      formatted = JSON.stringify(JSON.parse(raw),null,2);
+    } catch {}
+
+    const size = new Blob([raw]).size;
+
+    $("responseBody").textContent = formatted || "(Empty response)";
+    $("responseStatus").textContent = response.status + " " + response.statusText;
+    $("responseStatus").className = "response-code " + (response.ok ? "success" : "failure");
+    $("responseTime").textContent = duration + " ms";
+    $("responseSize").textContent = size < 1024 ? size + " B" : (size/1024).toFixed(2) + " KB";
+
+    lastResponse = formatted;
+
+    if(response.ok) successCount++;
+    else failedCount++;
+
+    responseTimes.push(duration);
+
+    addHistory({
+      method,
+      path,
+      status:response.status,
+      duration,
+      ok:response.ok,
+      time:new Date().toLocaleTimeString()
+    });
+
+    updateStats();
+
+  } catch(error) {
+    $("responseBody").textContent = error.message;
+    $("responseStatus").textContent = "Request failed";
+    $("responseStatus").className = "response-code failure";
+    showToast(error.message);
+    failedCount++;
+    updateStats();
+  } finally {
+    button.disabled = false;
+    button.textContent = "▶ Send Request";
+  }
+}
+
+function addHistory(item) {
+  history.unshift(item);
+  history = history.slice(0,50);
+  renderHistory();
+}
+
+function renderHistory() {
+  $("historyCount").textContent = history.length;
+
+  const html = history.length ? history.map((item,index) => `
+    <div class="history-item">
+      <div>
+        <span class="method ${item.method}">${item.method}</span>
+        <strong>${escapeHtml(item.path)}</strong>
+        <small style="color:var(--muted)"> · ${item.time}</small>
+      </div>
+      <div>
+        <span class="${item.ok ? "success" : "failure"}">${item.status}</span>
+        <span style="color:var(--muted)"> ${item.duration}ms </span>
+        <button onclick="replayRequest(${index})">Replay</button>
+      </div>
+    </div>
+  `).join("") : '<div class="empty-response">No request history available.</div>';
+
+  $("fullHistory").innerHTML = html;
+  $("recentHistory").innerHTML = html;
+}
+
+function replayRequest(index) {
+  const item = history[index];
+  if(!item) return;
+
+  $("method").value = item.method;
+  $("requestPath").value = item.path;
+  showSection("explorer");
+  sendRequest();
+}
+
+function clearHistory() {
+  history = [];
+  successCount = 0;
+  failedCount = 0;
+  responseTimes = [];
+  updateStats();
+  renderHistory();
+  showToast("Request history cleared");
+}
+
+function updateStats() {
+  $("successfulRequests").textContent = successCount;
+  $("failedRequests").textContent = failedCount;
+
+  $("averageTime").textContent = responseTimes.length
+    ? Math.round(responseTimes.reduce((a,b) => a+b,0)/responseTimes.length) + "ms"
+    : "0ms";
+}
+
+async function checkHealth() {
+  const base = $("baseUrl").value.trim().replace(/\/api\/v1\/?$/,"").replace(/\/+$/,"");
+
+  $("connectionText").textContent = "Checking...";
+  $("connectionDot").className = "dot";
+
+  try {
+    const start = performance.now();
+    const response = await fetch(base + "/health");
+    const duration = Math.round(performance.now()-start);
+
+    if(!response.ok) throw new Error("HTTP " + response.status);
+
+    $("connectionText").textContent = "API Operational";
+    $("connectionDot").className = "dot online";
+    $("topStatus").textContent = "● API Connected";
+    $("connectionUrl").textContent = base + "/health · " + duration + "ms";
+    showToast("Backend is operational");
+  } catch(error) {
+    $("connectionText").textContent = "API Unavailable";
+    $("connectionDot").className = "dot";
+    $("topStatus").textContent = "● API Unavailable";
+    $("connectionUrl").textContent = error.message;
+    showToast("Unable to connect to backend");
+  }
+}
+
+function copyResponse() {
+  if(!lastResponse) return showToast("No response to copy");
+  navigator.clipboard.writeText(lastResponse)
+    .then(() => showToast("Response copied"))
+    .catch(() => showToast("Unable to copy response"));
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g,char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.classList.remove("hidden");
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => toast.classList.add("hidden"),3000);
+}
+
+function loadConfig() {
+  $("baseUrl").value = localStorage.getItem("nabori_base_url") || "http://localhost:8080/api/v1";
+  $("globalToken").value = localStorage.getItem("nabori_token") || "";
+  $("totalEndpoints").textContent = allEndpoints().length;
+  renderEndpoints();
+  renderHistory();
+  updateStats();
+  checkHealth();
+}
+
+loadConfig();
+</script>
 </body>
 </html>

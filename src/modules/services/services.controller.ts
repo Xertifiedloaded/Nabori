@@ -5,9 +5,9 @@ export const servicesController = {
   list: async (_req: Request, res: Response) =>
     success(res, await servicesService.list()),
   get: async (req: Request, res: Response) =>
-    success(res, await servicesService.get(req.params.slug)),
+    success(res, await servicesService.get(req.params.slug as string)),
   workers: async (req: Request, res: Response) =>
-    success(res, await servicesService.workers(req.params.slug)),
+    success(res, await servicesService.workers(req.params.slug as string)),
   create: async (req: Request, res: Response) =>
     success(
       res,
@@ -16,5 +16,5 @@ export const servicesController = {
       201,
     ),
   update: async (req: Request, res: Response) =>
-    success(res, await servicesService.update(req.params.id, req.body)),
+    success(res, await servicesService.update(req.params.id as string, req.body)),
 };

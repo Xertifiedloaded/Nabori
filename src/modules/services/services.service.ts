@@ -30,6 +30,7 @@ export const servicesService = {
           serviceIds: { has: category.id },
         },
       },
+      omit: { passwordHash: true, googleId: true },
       include: { workerProfile: true },
       orderBy: { averageRating: 'desc' },
     });

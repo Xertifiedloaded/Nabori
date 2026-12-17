@@ -17,7 +17,7 @@ export const bookingsController = {
       await bookingsService.transition(
         req.user!.id,
         req.user!.role,
-        req.params.id,
+        req.params.id as string,
         req.body.action,
         req.body.reason,
       ),

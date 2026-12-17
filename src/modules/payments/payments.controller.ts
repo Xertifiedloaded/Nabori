@@ -14,7 +14,7 @@ export const paymentsController = {
       201,
     ),
   verify: async (req: Request, res: Response) =>
-    success(res, await paymentsService.verify(req.params.reference)),
+    success(res, await paymentsService.verify(req.params.reference as string)),
   webhook: async (req: Request, res: Response) =>
     success(
       res,

@@ -16,7 +16,6 @@ import adminRoutes from './modules/admin/admin.routes';
 import notificationsRoutes from './modules/notifications/notifications.routes';
 import { errorHandler, notFound } from './middleware/error.middleware';
 import path from 'path';
-import routes from './modules/routes';
 export const app = express();
 app.set('trust proxy', 1);
 
@@ -47,9 +46,9 @@ app.use(cookieParser());
 app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
 const api = '/api/v1';
-app.use('/api/v1', routes);
-app.use(notFound);
-app.use(errorHandler);
+app.get('/health', (_req, res) => {
+  res.json({ success: true, status: 'ok' });
+});
 app.use(`${api}/auth`, authRoutes);
 app.use(`${api}/oauth`, oauthRoutes);
 app.use(`${api}/users`, usersRoutes);

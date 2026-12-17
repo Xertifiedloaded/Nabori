@@ -2,6 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import { authService } from './auth.service';
 import { success, refreshCookieOptions } from '../../core/http';
 import { env } from '../../config/env';
+import { AppError } from '../../core/errors';
 const setSession = (
   res: Response,
   session: { accessToken: string; refreshToken: string; user: unknown },
@@ -47,8 +48,8 @@ export const authController = {
     ),
   refresh: async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const token = req.cookies?.refreshToken || req.body.refreshToken;
-      if (!token) throw new Error('Refresh token required');
+      const token = req.cookies?.refreshToken || req.body?.refreshToken;
+      if (!token) throw new AppError(401, 'Refresh token required');
       return setSession(res, await authService.refresh(token));
     } catch (error) {
       next(error);
@@ -56,7 +57,7 @@ export const authController = {
   },
   logout: async (req: Request, res: Response) => {
     await authService.logout(
-      req.cookies?.refreshToken || req.body.refreshToken,
+      req.cookies?.refreshToken || req.body?.refreshToken,
     );
     res.clearCookie('refreshToken', refreshCookieOptions());
     res.clearCookie('accessToken');
